@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Back Function</title>
+  </head>
+  <body>
+    <h3>Fetch Data Example</h3>
+    <div id="getdata"></div>
+    <script>
+      // Print greeting message
+      // callback
+      function greet(name, callback) {
+        console.log("Hii..Welcome" + name);
+
+        // Call the callback function after greeting
+        callback();
+        //alert(callback + "call 1");
+      }
+
+      // This is the callback function
+      //alert(callback + "call 2");
+      function thanks() {
+        console.log("See You Again!");
+      }
+
+      greet("Pavithra", thanks);
+
+      function fetchData(displayData) {
+        fetch("https://jsonplaceholder.typicode.com/todos/3")
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (data) {
+            displayData(data);
+          })
+          .catch(function (error) {
+            console.log("Error:", error);
+          });
+      }
+
+      function displayData(data) {
+        console.log("Fetched Data:", data);
+        document.getElementById("getdata").innerText = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+      }
+      fetchData(displayData);
+    </script>
+  </body>
+</html>
